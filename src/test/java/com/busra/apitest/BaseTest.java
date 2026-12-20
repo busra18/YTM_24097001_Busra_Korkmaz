@@ -16,7 +16,7 @@ public abstract class BaseTest {
     // Test ettiğimiz halka açık örnek servis (sahte/fake REST API)
     protected static final String BASE_URL = "https://jsonplaceholder.typicode.com";
 
-    // Yanıt süresi sınırı (milisaniye). Ödevdeki "x süre altında cevap" kontrolü bu değerle yapılır.
+    // Yanıt süresi sınırı (milisaniye). 
     protected static final long MAX_RESPONSE_TIME_MS = 2000L;
 
     // Her istekte kullanılacak ortak ayarlar (istek şablonu)
