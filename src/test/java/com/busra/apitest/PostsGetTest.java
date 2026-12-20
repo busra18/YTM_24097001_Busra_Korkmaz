@@ -9,7 +9,6 @@ import static org.hamcrest.Matchers.*;
 /**
  * GET isteği testleri.
  * Her testte Rest Assured'ın given - when - then yapısı kullanılır:
- *   given -> isteği hazırla, when -> isteği gönder, then -> cevabı doğrula
  */
 class PostsGetTest extends BaseTest {
 
@@ -17,7 +16,7 @@ class PostsGetTest extends BaseTest {
     @DisplayName("GET /posts/1 -> 200 döner ve beklenen alanlar doğrudur")
     void tekGonderiGetir_200Doner() {
         given()
-                .spec(istek)                      // ortak ayarları (JSON başlıkları) kullan
+                .spec(istek)                      // ortak ayarları (JSON başlıkları)
         .when()
                 .get("/posts/1")                  // GET isteğini gönder
         .then()
@@ -43,14 +42,17 @@ class PostsGetTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("GET /posts/9999 -> olmayan kaynak 404 döner (negatif test)")
-    void olmayanGonderi_404Doner() {
-        // Negatif test: servis hatalı durumda doğru cevabı veriyor mu?
+    @DisplayName("GET /posts?userId=1 -> 200 döner ve sadece 1 numaralı kullanıcının 10 gönderisi gelir")
+    void kullaniciyaGoreFiltrele_10KayitDoner() {
         given()
                 .spec(istek)
+                .queryParam("userId", 1)          // filtre: /posts?userId=1
         .when()
-                .get("/posts/9999")
+                .get("/posts")
         .then()
-                .statusCode(404);                 // kaynak yok -> 404 beklenir
+                .statusCode(200)
+                .body("size()", equalTo(10))      // bu kullanıcının 10 gönderisi var
+                .body("userId", everyItem(equalTo(1))) // hepsi userId=1 olmalı
+                .time(lessThan(MAX_RESPONSE_TIME_MS));
     }
 }
