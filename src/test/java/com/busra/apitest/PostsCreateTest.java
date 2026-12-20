@@ -8,7 +8,6 @@ import static org.hamcrest.Matchers.*;
 
 /**
  * POST isteği testi (REQUEST BODY içerir).
- * Ödevdeki "en az birinde request body olmalı" şartı bu sınıfla karşılanır.
  */
 class PostsCreateTest extends BaseTest {
 
